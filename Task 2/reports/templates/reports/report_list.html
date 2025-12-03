@@ -1,0 +1,63 @@
+{% extends 'reports/base.html' %}
+
+{% block title %}All Reports{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-list"></i> All Generated Reports</h2>
+            <a href="{% url 'home' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Generate New Report
+            </a>
+        </div>
+        
+        {% if reports %}
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Report Title</th>
+                                <th>Source File</th>
+                                <th>File Type</th>
+                                <th>Generated At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for report in reports %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ report.report_title }}</td>
+                                <td>{{ report.data_file.filename }}</td>
+                                <td><span class="badge bg-info">{{ report.data_file.file_type|upper }}</span></td>
+                                <td>{{ report.generated_at|date:"Y-m-d H:i" }}</td>
+                                <td>
+                                    <a href="{% url 'report_detail' report.id %}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning text-center">
+            <i class="fas fa-exclamation-triangle fa-2x mb-3"></i>
+            <h4>No Reports Generated Yet</h4>
+            <p>Upload a data file to generate your first report!</p>
+            <a href="{% url 'home' %}" class="btn btn-primary">
+                <i class="fas fa-upload"></i> Upload File Now
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
